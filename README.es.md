@@ -1,47 +1,73 @@
-# Hola Mundo con Vanilla JS
+# Generador de cartas aleatorias y Blackjack Simple
 
-Empieza a programar un sitio web JS/HTML/CSS en 30 segundos abriendo esta plantilla con nuestro puente de [One-Click Coding](https://s.4geeks.com/start?repo=https://github.com/4GeeksAcademy/vanillajs-hello) o localmente en tu computador.
+Este proyecto es un pequeño juego de cartas hecho en JavaScript con dos modos de uso: generar cartas individuales o jugar al Blackjack.
 
-## Antes de empezar
+---
 
-Una vez tu editor de codigo este abierto, instala los paquetes escribiendo: `npm install`.
+## Detalles importante
 
-### ¿Cómo ejecuto mi sitio web para ver los cambios en vivo?
+- Todo el contenido y la interacción se crean mediante JavaScript.
+- No hay ningún código HTML predefinido para las cartas ni botones, solo se incluye el `<head>` con Bootstrap para estilos y clases.
+- Esto significa que toda la estructura de la página (contenedor de cartas, botones, área de puntos) se genera dinámicamente cuando se carga el script.
 
-Escribe en la línea de comandos `$ npm run start` y escribe localhost en el navegador.
+---
 
-### ¿Dónde escribo mi código?
 
-Depende del lenguaje, pero tienes `./src/app.js`, `./src/style.css` y `./src/index.html` respectivamente. Puedes agregar nuevos `.html` como desees, solo asegúrate de importarlo en el `app.js`.
+## Funcionalidades principales
 
-> Nota: recuerda que el flujo de trabajo de JS comienza dentro de `window.onload`.
+### 1. Generar cartas
+- Al cargar la página se genera una carta inicial.
+- Botón "GENERAR DE NUEVO": reemplaza la carta actual por otra aleatoria.
+- Botón "GENERAR MÁS CARTAS": añade cartas adicionales al contenedor sin borrar las anteriores.
+- Este modo es independiente del Blackjack: solo sirve para jugar con cartas sueltas.
 
-## Resolución de problemas
+### 2. Jugar al Blackjack
+- Botón "JUGAR AL BLACKJACK":
+  - Reinicia la partida (borra cartas anteriores).
+  - Genera una carta inicial.
+  - Calcula y muestra los puntos del jugador.
+  - Activa el modo "jugando".
+- Cuando estás jugando al Blackjack:
+  - Botón "GENERAR MÁS CARTAS" actualiza automáticamente tus puntos.
+  - Aparece el botón "PLANTARSE" para finalizar la mano.
+  - Al pulsar "PLANTARSE", el juego calcula tu puntuación final, genera la puntuación de la casa y muestra si has ganado o perdido.
 
-### No veo mis cambios...
+### 3. Cambio de aspecto
+- Botón "CAMBIO DE TAPETE":
+  - Cambia el color de fondo de la página.
+  - Realiza un ciclo entre varios colores predefinidos de Bootstrap
 
-Cada vez que cambies cualquier archivo dentro de la carpeta `./src`, la URL pública del sitio web se actualizará automáticamente (es un proceso llamado hot deploy). Recuerda también actualizar limpiando la caché (`command+shift+r` en Mac, `control+shift+r` en PC y Linux).
+---
 
-### ¿Cómo incluyo más imágenes en mi proyecto?
+## Cómo usar el proyecto
 
-Agrégalas dentro de la carpeta `./src/assets/img` y luego impórtalas desde cualquiera de tus archivos JS. Ejemplo: `import "../assets/img/rigo-baby.jpg";`.
+1. Abrir el archivo `index.html` en un navegador.
+2. Usar los botones según quieras:
+   - GENERAR DE NUEVO: para reemplazar la carta actual.
+   - GENERAR MÁS CARTAS: para añadir más cartas.  
+     - Si estás jugando al Blackjack, los puntos se actualizarán automáticamente.
+   - JUGAR AL BLACKJACK: para empezar una partida de Blackjack y activar el modo de plantarse.
+   - PLANTARSE: solo aparece cuando estás jugando al Blackjack; calcula el resultado final.
+   - CAMBIO DE TAPETE: cambia el fondo de la página.
+3. Para reiniciar la partida de Blackjack, pulsa nuevamente *"JUGAR AL BLACKJACK".
 
-### ¿Cómo incluyo más archivos JS?
+---
 
-Simplemente agrega los archivos en la carpeta src e importa los archivos/variables en tu app.js. Ejemplo: `import myVar from "./file2.js"`.
+## Notas
 
-### ¿Cómo publico el sitio web?
+- Los Ases valen siempre 1 punto por simplicidad.
+- La puntuación de la casa es aleatoria entre 17 y 21.
+- El botón PLANTARSE no se multiplica aunque reinicies la partida; solo aparece una vez.
+- El código distingue si estás jugando o no, para que el flujo de puntos y el botón de plantarse se active solo en modo Blackjack.
 
-Esta plantilla es 100% compatible con el alojamiento gratuito de GitHub Pages. Publica tu sitio web ejecutando:
+---
 
-```bash
-$ npm run deploy
-```
+## Mejoras
 
-¡Muy fácil y en solo un paso! Sube a tu rama __main__ y utiliza el alojamiento gratuito que viene con [GitHub Pages](https://help.github.com/articles/configuring-a-publishing-source-for-github-pages/#enabling-github-pages-to-publish-your-site-from-master-or-gh-pages), el proyecto está listo para ser publicado. Recuerda elegir ejecutar la Página de GitHub desde tu rama principal.
+- Que los Ases valgan 11 o 1 dependiendo de la puntuación.
+- Deshabilitar el botón de sacar más cartas cuando te plantas o te pasas de 21
+- Que se generen cartas aleatorias también para la casa.
+- Que no se puedan generar cartas duplicadas, existiendo solo una de cada valor por cada palo.
 
-### Gracias
 
-Esta plantilla fue creada como parte del [curso de programacion](https://4geeksacademy.com/es/curso-de-programacion-desde-cero?lang=es) de 4Geeks Academy por [Alejandro Sanchez](https://twitter.com/alesanchezr) y muchos otros contribuyentes. Descubre más sobre nuestro [Curso de Desarrollador Full Stack](https://4geeksacademy.com/es/coding-bootcamps/desarrollador-full-stack?lang=es), [Bootcamp de Ciencia de Datos](https://4geeksacademy.com/es/coding-bootcamps/curso-datascience-machine-learning?lang=es) o [Curso de Ciberseguridad](https://4geeksacademy.com/es/coding-bootcamps/curso-ciberseguridad?lang=es).
-
-Puedes encontrar otras plantillas y recursos como este en la [página de GitHub de la escuela](https://github.com/4geeksacademy/).
+---

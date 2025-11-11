@@ -1,49 +1,47 @@
-<!-- hide -->
-# Hello World with Vanilla JS
-
-> 🇪🇸 [Spanish version of this readme is available](./README.es.md).
-<!-- endhide -->
-Start coding a JS/HTML/CSS website in 30 seconds by opening this template using 4Geeks' [One-Click Coding](https://s.4geeks.com/start?repo=https://github.com/4GeeksAcademy/vanillajs-hello) or locally on your computer.
-
-## Before you begin
-
-Install the packages by typing: `npm install`.
-
-### How do I run my website to see live changes?  
-
-Type on the command line `$ npm run start` and type localhost on the browser.
-
-### Where do I write my code?  
-
-It depends on the language, but you have `./src/app.js`, `./src/style.css` and `./src/index.html` respectively, you can add new `.html` as you please, just make sure to import it on the `app.js`.
-
-> Note: remember that the JS workflow starts inside `window.onload`.
-
-
-## Troubleshooting
-
-### I don't see my changes...
-
-Everytime you change any file inside the `./src` folder the website's public URL will automatically refresh the changes (it's a process called hot deploy)
-Remember also to refresh cleaning the cache (`command+shift+r` on Mac, `control+shift+r` on PC & Linux)
-
-### How do I include more images in my project?
-
-Add them inside the `./src/assets/img` folder and import them from any of your JS files. E.g: `import "../assets/img/rigo-baby.jpg";`
-
-### How do I include more JS files?
-
-Just add the files into the src folder and import the file/variables into your app.js. E.g: `import myVar from "./file2.js"`
-
-### How do I publish the website?
-
-We have prepared the boilerplate to be compatible with [vercel](https://vercel.com/), very easy and in just one step! 
-You can read more about [deploying on vercel here](https://4geeks.com/docs/start/deploy-vercel).
-
-<!-- hide -->
-### Thank you
-
-This template was built as part of the 4Geeks Academy [Coding Bootcamp](https://4geeksacademy.com/us/coding-bootcamp) by [Alejandro Sanchez](https://twitter.com/alesanchezr) and many other contributors. Find out more about our [Full Stack Developer Course](https://4geeksacademy.com/us/coding-bootcamps/part-time-full-stack-developer), [Data Science Bootcamp](https://4geeksacademy.com/us/coding-bootcamps/datascience-machine-learning) or [CyberSecurity Bootcamp](https://4geeksacademy.com/us/coding-bootcamps/cybersecurity)
-
-You can find other templates and resources like this at the [school's GitHub page](https://github.com/4geeksacademy/).
-<!-- endhide -->
+# Random card generator and Simple Blackjack
+This project is a small card game made in JavaScript, HTML, and Bootstrap, with two modes of use: generating individual cards or playing Blackjack.
+---
+## Important details
+- All content and interaction are created using JavaScript.
+- There is no predefined HTML code for the cards or buttons, only the `<head>` with Bootstrap for styles and classes is included.
+- This means that the entire page structure (card container, buttons, points area) is generated dynamically when the script is loaded.
+---
+## Main features
+### 1. Generate cards
+- An initial card is generated when the page loads.
+- “GENERATE AGAIN” button: replaces the current card with a random one.
+- “GENERATE MORE CARDS” button: adds additional cards to the container without deleting the previous ones.
+- This mode is independent of Blackjack: it is only used to play with individual cards.
+### 2. Play Blackjack
+- “PLAY BLACKJACK” button:
+- Restarts the game (deletes previous cards).
+- Generates an initial card.
+- Calculates and displays the player's points.
+- Activates “playing” mode.
+- When you are playing Blackjack:
+- The “GENERATE MORE CARDS” button automatically updates your points.
+- The ‘STAND’ button appears to end the hand.
+- When you press “STAND,” the game calculates your final score, generates the house score, and shows whether you have won or lost.
+### 3. Changing the appearance
+- “CHANGE BACKGROUND” button:
+- Changes the background color of the page.
+- Cycles through several predefined Bootstrap colors
+---
+## How to use the project
+1. Open the `index.html` file in a browser.
+2. Use the buttons as you wish:
+- REGENERATE: to replace the current card.
+- GENERATE MORE CARDS: to add more cards.
+- If you are playing Blackjack, the points will be updated automatically.
+- PLAY BLACKJACK: to start a game of Blackjack and activate stand mode.
+   
+- STAND: only appears when you are playing Blackjack; calculates the final result.
+ - CHANGE BACKDROP: changes the background of the page.
+3. To restart the Blackjack game, press *“PLAY BLACKJACK” again.
+---
+## Notes
+- Aces are always worth 1 point for simplicity.
+- The house score is random between 17 and 21.
+- The STAND button does not multiply even if you restart the game; it only appears once.
+- The code distinguishes whether you are playing or not, so that the flow of points and the stand button are only activated in Blackjack mode.
+---
